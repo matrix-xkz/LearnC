@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+
+# the crawled snapshot keeps its own line endings
+source/*.html -text
