@@ -1,6 +1,7 @@
 # Avoid to submit the binary files
 *.out
 *.exe
+*.bin
 
 #VScode ignore
 
