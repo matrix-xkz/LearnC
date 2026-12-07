@@ -7,17 +7,19 @@ int count_length();
 
 int main()
 {
-    int low = 1;
-    int high = 100;
-    int count_digit = 9;
-    int counter = 0;
-    int num = low + counter - 1;
-    while (num <= high){
-        counter = counter + get_count_of_sepcific(num, count_digit);
-        num++;
-    }
-    printf("The number from %d to %d have %d time(s) %d digital.\n", low, high, counter, count_digit);
-    return 0;
+	int low = 1;
+	int high = 100;
+	int count_digit = 9;
+	int counter = 0;
+	int num = low + counter - 1;
+	while (num <= high) {
+		counter =
+		    counter + get_count_of_sepcific(num, count_digit);
+		num++;
+	}
+	printf("The number from %d to %d have %d time(s) %d digital.\n",
+	       low, high, counter, count_digit);
+	return 0;
 }
 
 
@@ -30,16 +32,16 @@ int main()
  * @param y 需要获取待处理的数字的第几位数字
  * @return 待处理数字对应位数的单个数码
  */
-int get_oct_bit(int x , int y)
+int get_oct_bit(int x, int y)
 {
-    int a = x;
-    int up = pow(10, y);
-    int down = pow(10, y - 1);
-    int c = -1;
-    c = a % up;
-    c = c / down;
-    return c;
-    
+	int a = x;
+	int up = pow(10, y);
+	int down = pow(10, y - 1);
+	int c = -1;
+	c = a % up;
+	c = c / down;
+	return c;
+
 }
 
 /**
@@ -53,24 +55,20 @@ int get_oct_bit(int x , int y)
  */
 int get_count_of_sepcific(int x, int y)
 {
-    int length = 0;
-    length = count_length(x);
-    int round_counter = 1;
-    int number_counter = 0;
-    while (round_counter <= length)
-    {
-        if (get_oct_bit(x,round_counter) == y)
-        {
-            round_counter++;
-            number_counter++;
-        }
-        else
-        {
-            round_counter++;
-        }
-        
-    }
-    return number_counter;
+	int length = 0;
+	length = count_length(x);
+	int round_counter = 1;
+	int number_counter = 0;
+	while (round_counter <= length) {
+		if (get_oct_bit(x, round_counter) == y) {
+			round_counter++;
+			number_counter++;
+		} else {
+			round_counter++;
+		}
+
+	}
+	return number_counter;
 }
 
 
@@ -82,18 +80,15 @@ int get_count_of_sepcific(int x, int y)
  */
 int count_length(int x)
 {
-    int num = x;
-    int i = 0;
-    if (num == 0)
-    {
-        return 1;
-    }
-    else
-    {
-        while (num != 0){
-            num /= 10;
-            i++;
-        }
-    }
-    return i;
+	int num = x;
+	int i = 0;
+	if (num == 0) {
+		return 1;
+	} else {
+		while (num != 0) {
+			num /= 10;
+			i++;
+		}
+	}
+	return i;
 }

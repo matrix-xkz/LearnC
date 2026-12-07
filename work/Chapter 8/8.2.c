@@ -7,16 +7,15 @@ int get_rand();
 
 int main()
 {
-    srand(time(NULL));
-    int i = 0;
-    while (i < 100)
-    {
-        printf("%d \t", get_rand(10, 20));
-        if (i % 10 == 9)
-            printf("\n");
-        i++;
-    }
-    return 0;
+	srand(time(NULL));
+	int i = 0;
+	while (i < 100) {
+		printf("%d \t", get_rand(10, 20));
+		if (i % 10 == 9)
+			printf("\n");
+		i++;
+	}
+	return 0;
 }
 
 /**
@@ -29,12 +28,11 @@ int main()
  */
 int get_rand(int x, int y)
 {
-    if(x > y || x == y)
-        return -1;
-    else
-    {
-        int i;
-        i = ((rand() % (y - x)) + x);
-        return i;
-    }
+	if (x > y || x == y)
+		return -1;
+	else {
+		int i;
+		i = ((rand() % (y - x)) + x);
+		return i;
+	}
 }

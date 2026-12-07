@@ -10,42 +10,38 @@ int get_rand();
 
 int main(void)
 {
-    srand(time(NULL));
-	int histogram[UP - DOWN] = {0};
-    int i = 0;
-	while (i < N)
-    {
-        histogram[get_rand(0, 10)]++;
-        i++;
-    }
+	srand(time(NULL));
+	int histogram[UP - DOWN] = { 0 };
+	int i = 0;
+	while (i < N) {
+		histogram[get_rand(0, 10)]++;
+		i++;
+	}
 
-    
 
-    int n = DOWN;
-    while (n < (UP - DOWN))
-    {
-        printf(" %d ", n);
-        n++;
-    }
-    printf("\n");
 
-    int x, y = 0;
-    while (y < N)
-    {
-        while (x < (UP - DOWN))
-        {
-            if (histogram[x] > y)
-                printf(" * ");
-            else
-                printf("   ");
-            x++;
-        }
-        printf("\n");
-        y++;
-        x = 0;
-    }
+	int n = DOWN;
+	while (n < (UP - DOWN)) {
+		printf(" %d ", n);
+		n++;
+	}
+	printf("\n");
 
-    return 0;
+	int x, y = 0;
+	while (y < N) {
+		while (x < (UP - DOWN)) {
+			if (histogram[x] > y)
+				printf(" * ");
+			else
+				printf("   ");
+			x++;
+		}
+		printf("\n");
+		y++;
+		x = 0;
+	}
+
+	return 0;
 }
 
 
@@ -59,12 +55,11 @@ int main(void)
  */
 int get_rand(int x, int y)
 {
-    if(x > y || x == y)
-        return -1;
-    else
-    {
-        int i;
-        i = ((rand() % (y - x)) + x);
-        return i;
-    }
+	if (x > y || x == y)
+		return -1;
+	else {
+		int i;
+		i = ((rand() % (y - x)) + x);
+		return i;
+	}
 }

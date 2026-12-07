@@ -4,16 +4,16 @@
 
 int testboolean()
 {
-    int i, j, k;
-    i = 3;
-    j = 4;
-    k = ( i != j );
-    printf("%d \n",k);
-    return 0;
+	int i, j, k;
+	i = 3;
+	j = 4;
+	k = (i != j);
+	printf("%d \n", k);
+	return 0;
 }
 
 int main()
 {
-    testboolean();
-    return 0;
+	testboolean();
+	return 0;
 }
